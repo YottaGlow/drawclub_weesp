@@ -375,14 +375,18 @@
   }
 
   function showNextSession(){
-    var el = document.getElementById("next-session");
-    if(!el) return;
-    var nd = nextClubDate(366);
-    if(!nd){ el.textContent = ""; return; }
-    var today = new Date(); today.setHours(0,0,0,0);
-    var tekst = nd.toLocaleDateString("nl-NL", {weekday:"long", day:"numeric", month:"long"});
-    el.textContent = (nd.getTime() === today.getTime()) ? "Vanavond! (" + tekst + ")" : "Eerstvolgende: " + tekst;
+  var el = document.getElementById("next-session");
+  var datumEl = document.getElementById("volgende-datum");
+  var nd = nextClubDate(366);
+  if(!nd){ 
+    if(el) el.textContent = ""; 
+    return; 
   }
+  var today = new Date(); today.setHours(0,0,0,0);
+  var tekst = nd.toLocaleDateString("nl-NL", {weekday:"long", day:"numeric", month:"long"});
+  if(el) el.textContent = (nd.getTime() === today.getTime()) ? "Vanavond! (" + tekst + ")" : "Eerstvolgende: " + tekst;
+  if(datumEl) datumEl.innerHTML = tekst.charAt(0).toUpperCase() + tekst.slice(1) + ".<br>Van 19:30 tot 22:00.";
+}
 
   (function initCalendar(){
     var prev = document.getElementById("cal-prev"), next = document.getElementById("cal-next");
