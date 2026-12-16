@@ -7,7 +7,19 @@
   var CLUB_WEEKDAY = null; // geen vaste wekelijkse dag
   // Extra losse data die ook op de kalender oplichten (bijv. een speciale avond):
   // "JJJJ-MM-DD", bijvoorbeeld "2026-07-18". Laat leeg als je die niet gebruikt.
-  var CLUB_DATES = ["2026-08-19","2026-09-23","2026-10-21","2026-11-18","2026-12-16"];
+  var CLUB_DATES = [
+    "2026-08-19",
+    "2026-09-23",
+    "2026-10-21",
+    "2026-11-18",
+    "2026-12-16",
+    "2027-01-20",
+    "2027-02-17",
+    // "2027-03-17",
+    // "2027-04-21",
+    // "2027-05-19",
+    // "2027-06-16" 
+  ];
   // ============================================
 
   // ====== JOUW SUPABASE-GEGEVENS — hier invullen ======
