@@ -8,6 +8,8 @@
   --coral:#E8543E;
   --teal:#2FA39A;
   --mustard:#F2B33D;
+  --berry:#D8568C;
+  --blueberry:#4E63C8;
   --weesperblauw:#0036A7;
   --shadow:0 10px 24px rgba(42,38,34,.14), 0 2px 6px rgba(42,38,34,.10);
 }
@@ -37,18 +39,42 @@ body{
 }
 .titel{
   font-family:"Caveat",cursive;
-  font-size:clamp(3.5rem,14vw,7rem);
-  line-height:.9;
+  font-size:clamp(3.2rem,12vw,6.5rem);
+  line-height:.95;
   margin:0;
-  color:var(--coral);
 }
-.titel span{color:var(--weesperblauw)}
+.titel .de{color:var(--berry)}
+.titel .kris{color:var(--coral)}
+.titel .kras{color:var(--teal)}
+.titel .krabbel{color:var(--blueberry)}
+
+/* drie kolommen: tekening links | papier | tekening rechts */
+.pagina{
+  max-width:1400px;
+  margin:0 auto;
+  padding:24px 22px 40px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,720px) minmax(0,1fr);
+  gap:24px;
+  align-items:start;
+}
+
+.zij-tekening{
+  position:sticky;
+  top:24px;
+}
+.zij-tekening img{
+  display:block;
+  width:100%;
+  height:auto;
+  mix-blend-mode:multiply; /* wit van een tekening valt weg tegen het papier */
+}
+.zij-tekening.links img{transform:rotate(-3deg)}
+.zij-tekening.rechts img{transform:rotate(3deg)}
 
 /* blad met blokken */
 .blad{
-  max-width:720px;
-  margin:0 auto;
-  padding:24px 22px 40px;
+  width:100%;
   display:flex;
   flex-direction:column;
   gap:44px;
@@ -81,20 +107,13 @@ body{
 .blok p{margin:0 0 14px}
 .blok p:last-of-type{margin-bottom:0}
 
-/* tekening */
-.tekening{padding:20px 20px 14px}
+/* tekening onderaan */
+.tekening{padding:20px}
 .tekening figure{margin:0}
 .tekening img{
   display:block;
   width:100%;
   height:auto;
-}
-.tekening figcaption{
-  font-family:"Patrick Hand",cursive;
-  font-size:1.15rem;
-  color:var(--ink-soft);
-  text-align:center;
-  margin-top:10px;
 }
 
 /* kleuraccenten per blok */
@@ -128,6 +147,19 @@ body{
   color:var(--ink-soft);
 }
 .voet a{color:var(--weesperblauw)}
+
+/* smalle schermen (telefoon, tablet): alles onder elkaar */
+@media (max-width:1000px){
+  .pagina{
+    grid-template-columns:1fr;
+    max-width:720px;
+  }
+  .zij-tekening{position:static}
+  .zij-tekening img{
+    max-width:260px;
+    margin:0 auto;
+  }
+}
 
 @media (max-width:520px){
   .blok{padding:26px 20px}
